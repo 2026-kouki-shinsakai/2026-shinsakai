@@ -72,6 +72,7 @@ CREATE TABLE assignments (
 	target_id INTEGER NOT NULL REFERENCES users(user_id),
 	selection_status VARCHAR(20) NOT NULL DEFAULT'未選択',
 	assigned_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	coordination_note TEXT,
 	selection_completed_at TIMESTAMP,
 	UNIQUE(event_id, assignee_id),
 	UNIQUE(event_id, target_id),
@@ -80,7 +81,7 @@ CREATE TABLE assignments (
 
 -- 7.coordination_items(コーディネート内容管理)
 CREATE TABLE coordination_items (
-    assignment_id INTEGER NOT NULL REFERENCES assignments(assignment_id),
+    assignment_id INTEGER NOT NULL REFERENCES assignments(assignment_id) ON DELETE CASCADE,
     clothing_type VARCHAR(30) NOT NULL,
     color_category VARCHAR(30) NOT NULL,
     PRIMARY KEY (assignment_id, clothing_type)

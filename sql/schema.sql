@@ -93,7 +93,7 @@ CREATE TABLE notifications (
 	recipient_user_id INTEGER NOT NULL REFERENCES users(user_id),
 	assignment_id INTEGER REFERENCES assignments(assignment_id),
 	notification_type VARCHAR(30) NOT NULL,
-	notification_content TEXT NOT NULL,
-	notification_date_time TIMESTAMP NOT NULL,
+	notification_content TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	notification_date_time TIMESTAMP NOT NULL DEFAULT FALSE,
 	confirmation_status BOOLEAN NOT NULL
 );

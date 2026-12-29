@@ -10,12 +10,12 @@
 CREATE TABLE users (
 	user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	user_name VARCHAR(50) NOT NULL,
-	email_address VARCHAR(255) UNIQUE,
+	email_address VARCHAR(255) NOT NULL UNIQUE,
 	password_hash VARCHAR(255) NOT NULL,
-	registration_date_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	registration_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	profile_image_file_name VARCHAR(255),
 	self_introduction TEXT,
-	updated_date_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	updated_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 2.groups(グループ管理)
@@ -24,14 +24,14 @@ CREATE TABLE groups (
 	creator_id INTEGER NOT NULL REFERENCES users(user_id),
 	group_name VARCHAR(50) NOT NULL,
 	group_icon_file_name VARCHAR(255),
-	created_date_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-	updated_date_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	created_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	deleter_user_id INTEGER REFERENCES users(user_id),
 	deletion_date_time TIMESTAMP,
 	invitation_code VARCHAR(100) UNIQUE,
 	issuer_id INTEGER REFERENCES users(user_id),
 	expiration_date_time TIMESTAMP,
-	invitation_status VARCHAR(20) DEFAULT'active'
+	invitation_status VARCHAR(20) NOT NULL DEFAULT'active'
 );
 
 -- 3.group_members(グループメンバー管理)
@@ -61,7 +61,7 @@ CREATE TABLE coordination_events (
 	target_date DATE NOT NULL,
 	random_selection_start_at TIMESTAMP NOT NULL,
 	selection_deadline TIMESTAMP NOT NULL,
-	event_status VARCHAR(20) DEFAULT'scheduled'
+	event_status VARCHAR(20) NOT NULL DEFAULT'scheduled'
 );
 
 -- 6.assignments(コーディネート・担当管理)
@@ -70,8 +70,8 @@ CREATE TABLE assignments (
 	event_id INTEGER NOT NULL REFERENCES coordination_events(event_id),
 	assignee_id INTEGER NOT NULL REFERENCES users(user_id),
 	target_id INTEGER NOT NULL REFERENCES users(user_id),
-	selection_status VARCHAR(20) DEFAULT'未選択',
-	assigned_date_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	selection_status VARCHAR(20) NOT NULL DEFAULT'未選択',
+	assigned_date_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	selection_completed_at TIMESTAMP,
 	UNIQUE(event_id, assignee_id),
 	UNIQUE(event_id, target_id),
